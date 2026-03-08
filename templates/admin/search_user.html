@@ -1,0 +1,46 @@
+{% extends 'admin/adminbase.html' %}
+
+{% block title %}search User{% endblock %}
+
+
+{% block body %}
+{% if user.is_authenticated %}
+    <div class="container my-5">
+        <form class="d-flex w-100" role="search" method = "post">
+            {% csrf_token %}
+            <input 
+                name = "search" 
+                class="form-control mx-2 border border-secondary rounded-3" 
+                type="search" 
+                placeholder="Search" 
+                aria-label="Search"
+            />
+            <button class="btn btn-outline-success " type="submit">Search</button>
+        </form>
+    <div>
+
+    {% if search %}
+        <h2 class="my-5">Search Results: {{ search }}</h2>
+        </br></br>
+    {% endif %}
+
+    {% if searched %}
+        {% if searched.count > 0 %}
+            {% for user in searched %}
+                <p>
+                    <a class="link-underline link-underline-opacitty-0" href="{% url 'admin_app:userdetail' user.pk%}">{{ user.username }}</a>
+                </p>
+            {% endfor %}
+        {% else %}
+                <p class="display-3 text-danger">No matches found</p>
+        {% endif %}
+    {% endif %}
+
+{% else %}
+<div class="container">
+    <p> You are not allowed here </p>
+    <a  class="link-underline link-underline-opacity-0"href="{% url 'admin_app:adminlogin' %}">login</a>
+</div>
+{% endif %}
+
+{% endblock %}

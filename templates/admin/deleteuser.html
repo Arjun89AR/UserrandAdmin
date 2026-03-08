@@ -1,0 +1,37 @@
+{% extends 'admin/adminbase.html' %}
+
+{% block title %} Delete user {% endblock %}
+
+{% block link %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+{% endblock link %}
+
+{% block body %}
+
+{% if user.is_authenticated %}
+<div class="container my-5">
+    <div class="card text-center my-5">
+    <div class="card-header">
+        Delete {{ object.username }}
+    </div>
+    <div class="card-body">
+        <h5 class="card-title">Are You Sure </h5>
+        <form method="POST">
+            {% csrf_token %}
+            <a href="{% url 'admin_app:adminhome' %}" class="btn btn-primary mx-4">back</a>
+            <button class="btn btn-danger" type="submit">Confirm</button>
+        </form> 
+    </div>
+    </div>
+</div>
+{% else %}
+<div class="container">
+    <p> You are not allowed here </p>
+    <a  class="link-underline link-underline-opacity-0"href="{% url 'admin_app:adminlogin' %}">login</a>
+</div>
+{% endif %}
+{% endblock %}
+
+
+
+

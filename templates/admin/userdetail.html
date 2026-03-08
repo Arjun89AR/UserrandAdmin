@@ -1,0 +1,33 @@
+{% extends 'admin/adminbase.html' %}
+
+{% block title %}User Detail{% endblock %}
+
+{% block link %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+{% endblock link %}
+
+
+{% block body %}
+{% if user.is_authenticated%}
+<div class="container my-5 py-5 border border-success-subtle rounded-3 " >
+  <div class="card-header">
+    <p class="display-2 text-primary">User Profle</p>
+  </div>
+    <div>
+        <ul class="list-group list-group-flush"><br><br>
+            <li class="list-group-item">{{object.first_name}}</li>
+            <li class="list-group-item">{{object.last_name}}</li>
+            <li class="list-group-item">{{object.username}}</li>
+            <li class="list-group-item">{{object.email}}</li>
+        </ul>
+    </div>    
+  <a class="btn btn-secondary my-3 mx-2" href="{% url 'admin_app:adminhome' %}">back</a>
+</div>
+{% else %}
+<div class="container">
+    <p> You are not allowed here </p>
+    <a  class="link-underline link-underline-opacity-0"href="{% url 'admin_app:adminlogin' %}">login</a>
+</div>
+{% endif %}
+
+{% endblock %}

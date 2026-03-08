@@ -1,0 +1,33 @@
+{% extends "admin/adminbase.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}Update user   {% endblock %}
+
+   {% block link %}
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">     
+    {% endblock %}
+
+
+
+{% block body %}
+{% if user.is_authenticated %}
+<div class="container my-5">
+    <div>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form | crispy }}
+    </div>
+    <div class="d-flex justify-content-center my-3">
+        <a class="btn btn-secondary mx-3 " href="{% url 'admin_app:adminhome' %}">back</a>
+        <button class="btn btn-success" type="submit">confirm</button>
+    </div>
+    </form>
+</div>
+{% else %}
+<div class="container">
+    <p> You are not allowed here </p>
+    <a  class="link-underline link-underline-opacity-0"href="{% url 'admin_app:adminlogin' %}">login</a>
+</div>
+{% endif %}
+
+{% endblock %}

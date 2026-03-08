@@ -1,0 +1,54 @@
+{% extends "admin/adminbase.html" %}
+
+
+{% block  title%}Home{% endblock  %}
+
+{% block link %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+{% endblock link %}
+
+
+{% block body %}
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-warning alert-dismissible fade show" role="alert">
+            <strong> {{ message }} </strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+
+{% if user.is_authenticated %}
+<div class="container my-2">
+<h5 class="display-2">welcome</h5>
+
+    <div class="conatiner my-4">
+        
+       <a href="{% url 'admin_app:createuser' %}" class="btn btn-primary my-5 mx-2">Create User</a>
+       <a href="{% url 'admin_app:searchuser' %}" class="btn btn-success my-5 mx-5">Search User</a>
+    </div>
+
+    <div class="container">
+
+    {% for user in object_list %}
+
+        <ul class="list-unstyled list-group my-2">
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <a class=" link-underline link-underline-opacity-0 text-black" href="{% url 'admin_app:userdetail' user.pk %}">{{ user.username }}</a>
+                <div class="">
+                    <a href="{% url 'admin_app:edituser' user.id %}" class="btn btn-secondary ">edit</a>
+                    <a href="{% url 'admin_app:deleteuser' user.id %}" class="btn btn-danger mx-3">delete</a>
+                <div>
+            </li>
+        </ul>
+
+    {% endfor %}
+    </div>
+</div>
+{% else %}
+<div class="container">
+    <p> You are not allowed here </p>
+    <a  class="link-underline link-underline-opacity-0"href="{% url 'admin_app:adminlogin' %}">login</a>
+</div>
+{% endif %}
+{% endblock body %}
