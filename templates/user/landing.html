@@ -1,0 +1,20 @@
+{% extends "user/base.html" %}
+
+{% block title %}
+
+look In 
+
+{% endblock %}
+
+
+{% block body %}
+    <div style="height: 100vh; display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <h1>Hello</h1>
+        <p>
+            <a class = "link-underline link-underline-opacity-0 text-black" href="{% url 'Userapp:login' %}">Login </a>
+             or <a class = "link-underline link-underline-opacity-0 text-black" href="{% url 'Userapp:register' %}">Register</a>
+              to access your account.
+            
+        </p>
+    </div>
+{% endblock %}

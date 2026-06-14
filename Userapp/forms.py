@@ -13,11 +13,11 @@ class UserRegisterForm(UserCreationForm):
         
         
         
-        def save(self, commit=True):
-            user = super(self, UserCreationForm).save(commit=False)
-            user.email = self.cleaned_data['email']
-            if commit:
-                user.save()
-                UserData.objects.create(user=user)
-            return user
+    def save(self, commit=True):
+        user = super().save(commit=False)
+        user.email = self.cleaned_data['email']
+        if commit:
+            user.save()
+            UserData.objects.create(user=user)
+        return user
             

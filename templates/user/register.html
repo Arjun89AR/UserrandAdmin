@@ -1,4 +1,5 @@
 {% extends "user/base.html" %}
+{% load crispy_forms_tags %}
 
 
 {% block  title%}Register{% endblock  %}
@@ -20,7 +21,7 @@
         <h1 class="text-center mb-4 text-primary"> Join now</h1>
             <form class="card p-4 shadow-sm border-0 small d-grid gap-1 px-5"  method="post">
                     {% csrf_token %}
-                    {{ form.as_p }}
+                    {{ form | crispy  }}
 
                 <div class="d-flex justify-content-center mt-3">
                     <button class="btn btn-secondary " type="submit">Sign up</button>     

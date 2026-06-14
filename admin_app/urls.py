@@ -13,5 +13,6 @@ urlpatterns = [
     path("userdetail/<int:pk>/", userdetail.as_view(), name="userdetail"),
     path("searchuser/", searchuser, name="searchuser"),
     path("adminlogout/", adminlogout, name="adminlogout"),
+    
         
 ]
